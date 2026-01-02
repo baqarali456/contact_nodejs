@@ -11,7 +11,8 @@ const contactSchema = new mongoose.Schema({
     },
     Phone:{
         type:String,
-        required:[true,"Phone is Required"]
+        required:[true,"Phone is Required"],
+        minlength:10
     },
     Message:{
         type:String,

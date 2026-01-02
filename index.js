@@ -2,6 +2,9 @@ import express from "express";
 import cors from "cors"
 import { connectDB } from "./src/db/db.js";
 import { Contact } from "./src/models/contact.model.js";
+import dotenv from "dotenv";
+
+dotenv.config();
 
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -22,6 +25,7 @@ app.get("/",(req,res)=>{
 app.post("/create-contact",async(req,res)=>{
    try {
     const {Name,Email,Phone,Message} = req.body;
+    console.log(req.body);
  
     if(!Name?.trim() || !Email?.trim() || !Phone?.trim()){
      return res.status(400).json({message:"All fields are required"});
@@ -35,7 +39,7 @@ app.post("/create-contact",async(req,res)=>{
       Message,
     })
  
-     res.status(201).json({message:"Contact created successfully",contact});
+     return res.status(201).json({message:"Contact created successfully",contact});
    } catch (error) {
       return res.status(500).json({message:"Server Error",error:error.message});
    }
@@ -45,7 +49,7 @@ app.post("/create-contact",async(req,res)=>{
 app.get("/contacts",async(req,res)=>{
     try{
         const contacts = await Contact.find()
-        res.status(200).json({contacts});
+        return res.status(200).json({contacts});
     }catch(error){
         return res.status(500).json({message:"Server Error",error:error.message});
     }
